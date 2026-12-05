@@ -34,19 +34,36 @@ shift + alt - l : yabai -m window --warp east || $(yabai -m window --display eas
 # Toggle split orientation of the selected windows node: shift + cmd - s
 shift + cmd - s : yabai -m window --toggle split
 
-# Moving windows between spaces: shift + cmd - {1, 2, 3, 4, p, n } (Assumes 4 Spaces Max per Display)
-shift + cmd - 1 : SPACES=($(yabai -m query --displays --display | jq '.spaces[]')) && [[ -n $SPACES[1] ]] \
+# Moving windows to space N of the current display: shift + alt - {1..9}
+# (shift + cmd - {1..4} stays free for macOS screenshots)
+shift + alt - 1 : SPACES=($(yabai -m query --displays --display | jq '.spaces[]')) && [[ -n $SPACES[1] ]] \
                   && yabai -m window --space $SPACES[1]
 
-shift + cmd - 2 : SPACES=($(yabai -m query --displays --display | jq '.spaces[]')) && [[ -n $SPACES[2] ]] \
+shift + alt - 2 : SPACES=($(yabai -m query --displays --display | jq '.spaces[]')) && [[ -n $SPACES[2] ]] \
                   && yabai -m window --space $SPACES[2]
 
-shift + cmd - 3 : SPACES=($(yabai -m query --displays --display | jq '.spaces[]')) && [[ -n $SPACES[3] ]] \
+shift + alt - 3 : SPACES=($(yabai -m query --displays --display | jq '.spaces[]')) && [[ -n $SPACES[3] ]] \
                   && yabai -m window --space $SPACES[3]
 
-shift + cmd - 4 : SPACES=($(yabai -m query --displays --display | jq '.spaces[]')) && [[ -n $SPACES[4] ]] \
+shift + alt - 4 : SPACES=($(yabai -m query --displays --display | jq '.spaces[]')) && [[ -n $SPACES[4] ]] \
                   && yabai -m window --space $SPACES[4]
 
+shift + alt - 5 : SPACES=($(yabai -m query --displays --display | jq '.spaces[]')) && [[ -n $SPACES[5] ]] \
+                  && yabai -m window --space $SPACES[5]
+
+shift + alt - 6 : SPACES=($(yabai -m query --displays --display | jq '.spaces[]')) && [[ -n $SPACES[6] ]] \
+                  && yabai -m window --space $SPACES[6]
+
+shift + alt - 7 : SPACES=($(yabai -m query --displays --display | jq '.spaces[]')) && [[ -n $SPACES[7] ]] \
+                  && yabai -m window --space $SPACES[7]
+
+shift + alt - 8 : SPACES=($(yabai -m query --displays --display | jq '.spaces[]')) && [[ -n $SPACES[8] ]] \
+                  && yabai -m window --space $SPACES[8]
+
+shift + alt - 9 : SPACES=($(yabai -m query --displays --display | jq '.spaces[]')) && [[ -n $SPACES[9] ]] \
+                  && yabai -m window --space $SPACES[9]
+
+# Moving windows to prev / next space and following: shift + cmd - {p, n}
 shift + cmd - p : yabai -m window --space prev && skhd -k "ctrl - left"
 shift + cmd - n : yabai -m window --space next && skhd -k "ctrl - right"
 
