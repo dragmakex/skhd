@@ -88,7 +88,11 @@ shift + ctrl + cmd - s : yabai -m window --insert stack
 
 # New window in hor./ vert. splits for all applications with yabai
 alt + cmd - s : yabai -m window --insert east;  skhd -k "cmd - n"
-alt + cmd - v : yabai -m window --insert south; skhd -k "cmd - n"
+# Finder keeps alt + cmd - v as "Move Item Here"
+alt + cmd - v [
+    "finder" ~
+    *        : yabai -m window --insert south; skhd -k "cmd - n"
+]
 
 # Toggle sketchybar
 shift + cmd - space : sketchybar --bar hidden=toggle
